@@ -1,0 +1,221 @@
+@import '@vscode/codicons/dist/codicon.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #1E1E1E;
+    --bg-secondary: #252526;
+    --bg-tertiary: #2D2D30;
+    --bg-quaternary: #3C3C3C;
+    --activity-bar-bg: #333333;
+    --status-bar-bg: #007ACC;
+    --status-bar-fg: #FFFFFF;
+    --fg-primary: #D4D4D4;
+    --fg-secondary: #858585;
+    --fg-muted: #6E6E6E;
+    --border: #454545;
+    --border-light: #5A5A5A;
+    --accent-blue: #007ACC;
+    --accent-hover: #1177BB;
+    --tab-active: #1E1E1E;
+    --tab-inactive: #2D2D30;
+    --tab-dirty: #FFFFFF;
+    --highlight: #264F78;
+    --highlight-hover: #2C2C2D;
+    --highlight-active: #094771;
+    --error: #F48771;
+    --warning: #CCA700;
+    --info: #75BEFF;
+    --success: #89D185;
+    --git-added: #587C0C;
+    --git-modified: #0E7AD6;
+    --git-deleted: #94151B;
+    --git-untracked: #007ACC;
+    --scrollbar: #424242;
+    --scrollbar-thumb: #686868;
+    --scrollbar-thumb-hover: #9E9E9E;
+    --syntax-keyword: #569CD6;
+    --syntax-string: #CE9178;
+    --syntax-comment: #6A9955;
+    --syntax-function: #DCDCAA;
+    --syntax-variable: #9CDCFE;
+    --syntax-number: #B5CEA8;
+    --syntax-type: #4EC9B0;
+    --syntax-operator: #D4D4D4;
+    --syntax-punctuation: #808080;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--fg-primary);
+    background: var(--bg-primary);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar styling */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--scrollbar);
+  }
+}
+
+@layer components {
+  /* Menu bar items */
+  .menu-bar-item:hover {
+    background: var(--highlight-active) !important;
+    color: white !important;
+  }
+
+  /* Explorer tree items */
+  .explorer-tree-item:hover {
+    background: var(--highlight-hover);
+  }
+
+  .explorer-tree-item:active {
+    background: var(--highlight-active);
+  }
+
+  /* Explorer action buttons */
+  .explorer-action-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--fg-primary) !important;
+  }
+
+  /* Activity bar items */
+  .activity-bar-item:hover {
+    color: var(--fg-primary) !important;
+  }
+
+  /* Status bar items */
+  .status-bar-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  /* Panel tabs */
+  .panel-tab:hover {
+    background: var(--bg-tertiary) !important;
+  }
+
+  /* Context menu */
+  .context-menu {
+    animation: menuIn 80ms ease-out;
+  }
+
+  /* Welcome links */
+  .welcome-link:hover {
+    text-decoration: underline;
+  }
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Monaco editor overrides */
+.monaco-editor {
+  font-family: 'Cascadia Code', 'SF Mono', Monaco, 'Courier New', monospace !important;
+}
+
+/* No animation zones - instant transitions */
+.monaco-editor * {
+  transition: none !important;
+}
+
+/* AI Agent Panel animations */
+@keyframes ai-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes ai-tool-expand {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+@keyframes ai-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Codicon base */
+.codicon {
+  font-family: 'codicon' !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
